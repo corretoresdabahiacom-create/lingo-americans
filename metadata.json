@@ -1,0 +1,11 @@
+{
+  "name": "LingoAmericans - Ultimate English",
+  "description": "An immersive English learning platform blending American and British culture, powered by advanced Gemini AI.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile database representation.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "name": {
+          "type": "string",
+          "description": "User displayed name"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["ADMIN", "STUDENT", "GUEST"],
+          "description": "Permissions role"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the profile was created"
+        }
+      },
+      "required": ["email", "name", "role", "createdAt"]
+    },
+    "Progress": {
+      "title": "Progress",
+      "description": "Student lesson and quiz progression record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Reference to the student's uid"
+        },
+        "topic": {
+          "type": "string",
+          "description": "Name of the lesson topic"
+        },
+        "level": {
+          "type": "string",
+          "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"],
+          "description": "Lesson level"
+        },
+        "score": {
+          "type": "integer",
+          "description": "Quiz score achieved"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the lesson/quiz was completed"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When progression was last updated"
+        }
+      },
+      "required": ["userId", "topic", "level", "score", "completed", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Primary user profiles registered in the system."
+    },
+    "progress/{progressId}": {
+      "schema": "Progress",
+      "description": "Tracks student lesson progress, quiz results, and histories."
+    }
+  }
+}
